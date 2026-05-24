@@ -1,0 +1,27 @@
+<view class="full-container">
+  <navigation-bar title="家庭菜单" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+  <view class="main-content">
+    <view class="category-sidebar">
+      <view 
+        class="category-item {{currentIndex === index ? 'active' : ''}}" 
+        wx:for="{{categories}}" 
+        wx:key="*this"
+        data-index="{{index}}"
+        bindtap="selectCategory"
+      >
+        <text class="category-name">{{item}}</text>
+      </view>
+    </view>
+    <view class="menu-content">
+      <view class="menu-header">
+        <text class="menu-title">{{categories[currentIndex]}}</text>
+      </view>
+      <view class="menu-list">
+        <view class="menu-item" wx:for="{{menuItems}}" wx:key="name" data-name="{{item.name}}" bindtap="goToDish">
+          <view class="menu-icon">{{item.icon}}</view>
+          <text class="menu-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

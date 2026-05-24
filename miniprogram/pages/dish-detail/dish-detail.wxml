@@ -1,0 +1,17 @@
+<navigation-bar title="{{dish.name}}" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <image class="dish-image" src="{{dish.image}}" mode="aspectFill"></image>
+  <view class="section">
+    <view class="section-title">用料</view>
+    <view class="section-content">{{dish.ingredients}}</view>
+  </view>
+  <view class="section">
+    <view class="section-title">做法</view>
+    <view class="section-content steps">
+      <view class="step-item" wx:for="{{dish.steps}}" wx:key="*this">
+        <view class="step-number">{{index + 1}}</view>
+        <text class="step-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

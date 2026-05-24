@@ -1,0 +1,12 @@
+<navigation-bar title="{{category}}" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <view class="menu-title">{{category}}</view>
+    <view class="menu-list">
+      <view class="menu-item" wx:for="{{menuItems}}" wx:key="*this">
+        <text class="menu-name">{{item}}</text>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
